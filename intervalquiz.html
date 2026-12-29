@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interval Ear-Training Quiz (Western & Sargam)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: #f9fafb;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      background: #eff6ff;
+      border-radius: 8px;
+      color: #1e40af;
+    }
+
+    .play-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1 1 150px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+      flex: 1 1 130px;
+    }
+    .btn-secondary:hover { background: #d1d5db; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      color: var(--text);
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+
+    .option-btn:disabled { cursor: default; opacity: 0.85; }
+
+    .option-btn .western { font-size: 0.92rem; font-weight: 600; }
+    .option-btn .sargam { font-size: 0.85rem; color: var(--muted); }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+    .option-btn.correct .sargam { color: #166534; }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+    .option-btn.wrong .sargam { color: #991b1b; }
+
+    .feedback {
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.correct {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback.wrong {
+      background: var(--error-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .btn-next {
+      background: #111827;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn-next:hover { background: #374151; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Interval Ear-Training Quiz</h1>
+    <p class="subtitle">Listen to two notes and identify the interval in Western &amp; Devanagari Sargam notation.</p>
+
+    <div class="controls-grid">
+      <div>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" onchange="resetQuiz()">
+          <option value="beginner">Beginner (4 intervals)</option>
+          <option value="intermediate">Intermediate (7 intervals)</option>
+          <option value="all" selected>All 12 Semitones</option>
+        </select>
+      </div>
+      <div>
+        <label for="playMode">Playback Mode</label>
+        <select id="playMode">
+          <option value="melodic">Melodic (one by one)</option>
+          <option value="harmonic">Harmonic (together)</option>
+        </select>
+      </div>
+      <div>
+        <label for="rootMode">Root Note (Sa)</label>
+        <select id="rootMode">
+          <option value="random">Random (C4–F4)</option>
+          <option value="60">Fixed C4</option>
+          <option value="61">Fixed C#4</option>
+          <option value="62">Fixed D4</option>
+          <option value="63">Fixed D#4</option>
+          <option value="65">Fixed F4</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats">
+      <span id="scoreText">Score: 0 / 0</span>
+      <span id="streakText">Streak: 0</span>
+    </div>
+
+    <div class="play-bar">
+      <button class="btn-primary" onclick="playCurrentInterval()">&#9654; Play / Replay</button>
+      <button class="btn-secondary" onclick="playModeOnce('melodic')">Play Melodic</button>
+      <button class="btn-secondary" onclick="playModeOnce('harmonic')">Play Harmonic</button>
+    </div>
+
+    <div id="optionsGrid" class="options-grid"></div>
+
+    <div id="feedback" class="feedback">
+      <span>Press <strong>Play</strong> to hear the first interval, then select your answer.</span>
+    </div>
+
+    <footer>
+      Uses the Web Audio API (12-tone equal temperament, A4 = 440 Hz). Works completely offline.
+    </footer>
+  </div>
+
+  <script>
+    const INTERVALS = [
+      { semitones: 1, western: "Minor 2nd", sargam: "सा – रे॒", level: "all" },
+      { semitones: 2, western: "Major 2nd", sargam: "सा – रे", level: "intermediate" },
+      { semitones: 3, western: "Minor 3rd", sargam: "सा – ग॒", level: "all" },
+      { semitones: 4, western: "Major 3rd", sargam: "सा – ग", level: "beginner" },
+      { semitones: 5, western: "Perfect 4th", sargam: "सा – म", level: "beginner" },
+      { semitones: 6, western: "Tritone", sargam: "सा – म॑", level: "all" },
+      { semitones: 7, western: "Perfect 5th", sargam: "सा – प", level: "beginner" },
+      { semitones: 8, western: "Minor 6th", sargam: "सा – ध॒", level: "all" },
+      { semitones: 9, western: "Major 6th", sargam: "सा – ध", level: "intermediate" },
+      { semitones: 10, western: "Minor 7th", sargam: "सा – नि॒", level: "all" },
+      { semitones: 11, western: "Major 7th", sargam: "सा – नि", level: "intermediate" },
+      { semitones: 12, western: "Octave", sargam: "सा – सां", level: "beginner" }
+    ];
+
+    const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+
+    let audioCtx = null;
+    let currentRootMidi = 60;
+    let currentInterval = null;
+    let answered = false;
+    let score = 0;
+    let total = 0;
+    let streak = 0;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function midiToName(midi) {
+      const name = NOTE_NAMES[midi % 12];
+      const octave = Math.floor(midi / 12) - 1;
+      return name + octave;
+    }
+
+    function playTone(freq, startTime, duration) {
+      const ctx = getAudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.32, startTime + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function playModeOnce(mode) {
+      if (!currentInterval) return;
+      const ctx = getAudioContext();
+      const now = ctx.currentTime + 0.05;
+      const f1 = midiToFreq(currentRootMidi);
+      const f2 = midiToFreq(currentRootMidi + currentInterval.semitones);
+
+      if (mode === "harmonic") {
+        playTone(f1, now, 1.4);
+        playTone(f2, now, 1.4);
+      } else {
+        playTone(f1, now, 0.75);
+        playTone(f2, now + 0.7, 0.95);
+      }
+    }
+
+    function playCurrentInterval() {
+      const mode = document.getElementById("playMode").value;
+      playModeOnce(mode);
+    }
+
+    function getActivePool() {
+      const diff = document.getElementById("difficulty").value;
+      if (diff === "beginner") {
+        return INTERVALS.filter(i => i.level === "beginner");
+      }
+      if (diff === "intermediate") {
+        return INTERVALS.filter(i => i.level === "beginner" || i.level === "intermediate");
+      }
+      return INTERVALS;
+    }
+
+    function pickNewQuestion() {
+      const pool = getActivePool();
+      const rootMode = document.getElementById("rootMode").value;
+
+      if (rootMode === "random") {
+        const candidates = [60, 61, 62, 63, 64, 65];
+        currentRootMidi = candidates[Math.floor(Math.random() * candidates.length)];
+      } else {
+        currentRootMidi = parseInt(rootMode, 10);
+      }
+
+      currentInterval = pool[Math.floor(Math.random() * pool.length)];
+      answered = false;
+      renderOptions(pool);
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.innerHTML = '<span>Listen and pick the matching interval.</span>';
+    }
+
+    function renderOptions(pool) {
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+
+      pool.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.semitones = item.semitones;
+        btn.innerHTML =
+          '<span class="western">' + item.western + '</span>' +
+          '<span class="sargam">' + item.sargam + '</span>';
+        btn.onclick = function() { checkAnswer(item, btn); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, clickedBtn) {
+      if (answered || !currentInterval) return;
+      answered = true;
+      total++;
+
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("feedback");
+      const n1 = midiToName(currentRootMidi);
+      const n2 = midiToName(currentRootMidi + currentInterval.semitones);
+      const detail =
+        currentInterval.western + " (" + currentInterval.sargam + ", " +
+        currentInterval.semitones + " semitone" + (currentInterval.semitones === 1 ? "" : "s") +
+        ") — " + n1 + " to " + n2;
+
+      if (selected.semitones === currentInterval.semitones) {
+        score++;
+        streak++;
+        clickedBtn.classList.add("correct");
+        fb.className = "feedback correct";
+        fb.innerHTML =
+          '<span><strong>Correct!</strong> ' + detail + '</span>' +
+          '<button class="btn-next" onclick="nextAndPlay()">Next &#8594;</button>';
+      } else {
+        streak = 0;
+        clickedBtn.classList.add("wrong");
+        allBtns.forEach(b => {
+          if (parseInt(b.dataset.semitones, 10) === currentInterval.semitones) {
+            b.classList.add("correct");
+          }
+        });
+        fb.className = "feedback wrong";
+        fb.innerHTML =
+          '<span><strong>Not quite.</strong> Answer: ' + detail + '</span>' +
+          '<button class="btn-next" onclick="nextAndPlay()">Next &#8594;</button>';
+      }
+
+      updateStats();
+    }
+
+    function nextAndPlay() {
+      pickNewQuestion();
+      playCurrentInterval();
+    }
+
+    function updateStats() {
+      document.getElementById("scoreText").textContent = "Score: " + score + " / " + total;
+      document.getElementById("streakText").textContent = "Streak: " + streak;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      total = 0;
+      streak = 0;
+      updateStats();
+      pickNewQuestion();
+    }
+
+    // Initialize first question on load
+    resetQuiz();
+  </script>
+</body>
+</html>
