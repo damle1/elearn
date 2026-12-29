@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Science of Musical Frequencies & 12-Tone Equal Temperament</title>
+    <!-- Load Tailwind CSS for clean, modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Piano Keyboard Styling */
+        .piano-wrapper {
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+        .piano {
+            position: relative;
+            display: flex;
+            min-width: 780px;
+            height: 220px;
+            user-select: none;
+            background: #1e293b;
+            padding: 12px 12px 16px 12px;
+            border-radius: 14px;
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.25);
+        }
+        .white-key {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 92%, #e2e8f0 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 0 0 8px 8px;
+            margin: 0 1px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.1s, transform 0.05s;
+            z-index: 1;
+        }
+        .white-key:hover {
+            background: #eef2ff;
+        }
+        .white-key:active, .white-key.active {
+            background: #c7d2fe;
+            transform: translateY(2px);
+        }
+        .black-key {
+            position: absolute;
+            top: 12px;
+            width: 3.1%;
+            height: 58%;
+            background: linear-gradient(to bottom, #334155 0%, #0f172a 90%);
+            border: 1px solid #020617;
+            border-radius: 0 0 6px 6px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 8px;
+            color: #f8fafc;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: background 0.1s, transform 0.05s;
+            transform: translateX(-50%);
+        }
+        .black-key:hover {
+            background: #312e81;
+        }
+        .black-key:active, .black-key.active {
+            background: #4f46e5;
+            transform: translateX(-50%) translateY(2px);
+        }
+        .note-label {
+            font-weight: 700;
+            font-size: 0.72rem;
+            line-height: 1.1;
+        }
+        .freq-label {
+            font-size: 0.62rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .black-key .note-label {
+            font-size: 0.62rem;
+        }
+        .black-key .freq-label {
+            color: #94a3b8;
+            font-size: 0.56rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 leading-relaxed">
+
+    <!-- Hero Header -->
+    <header class="bg-indigo-700 text-white py-12 px-4 sm:px-6 shadow-md">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-indigo-200 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Acoustics & Music Theory Guide</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">The Science of Musical Frequencies</h1>
+            <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto">
+                Are all 12 notes in an octave equally spaced? Explore the physics of sound, logarithmic hearing, and 12-tone equal temperament—then test your knowledge with our quiz.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Article Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+
+        <!-- Section 1: The Short Answer -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">1. Linear Hertz vs. Logarithmic Ratios</h2>
+            <p class="mb-4 text-slate-600">
+                Every musical note is caused by a vibrating object (like a guitar string or piano wire) sending pressure waves through the air. The speed of that vibration is measured in <strong>Hertz (Hz)</strong>, or cycles per second.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 my-5">
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                    <h3 class="font-bold text-rose-900 mb-1">In Raw Hertz (Linearly): No</h3>
+                    <p class="text-sm text-rose-800">
+                        The physical gap in Hertz between adjacent notes is <strong>not</strong> constant. As you move up the piano keyboard, the jump in Hz gets wider and wider with every single key.
+                    </p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                    <h3 class="font-bold text-emerald-900 mb-1">In Ratios (Logarithmically): Yes</h3>
+                    <p class="text-sm text-emerald-800">
+                        In modern tuning (<strong>12-Tone Equal Temperament</strong>), every semitone multiplies the previous note’s frequency by the exact same factor: <strong>&radic;<sup class="text-xs">12</sup>2 &approx; 1.0595</strong> (about a 5.95% increase).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Human Ears Hear Logarithmically -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">2. Octaves &amp; The Formula Behind 12 Notes</h2>
+            <p class="mb-4 text-slate-600">
+                Human hearing is naturally <strong>logarithmic</strong>. Rather than hearing pitch by how many Hertz were <em>added</em>, our brains hear pitch by <em>ratios</em> (multiplication).
+            </p>
+            <p class="mb-4 text-slate-600">
+                Whenever you <strong>double</strong> a frequency, our ears hear the exact same note one <strong>octave</strong> higher:
+            </p>
+            <ul class="list-disc pl-6 space-y-1.5 text-slate-700 mb-5">
+                <li><strong>A3</strong> = 220 Hz</li>
+                <li><strong>A4</strong> = 440 Hz (220 &times; 2 — one octave higher)</li>
+                <li><strong>A5</strong> = 880 Hz (440 &times; 2 — two octaves above A3)</li>
+            </ul>
+            <p class="text-slate-600 mb-4">
+                To split that doubling (a factor of <strong>2</strong>) into <strong>12 equal-sounding semitones</strong>, each step must multiply the previous frequency by the 12th root of 2:
+            </p>
+            <div class="bg-slate-900 text-indigo-100 rounded-xl p-5 text-center font-mono text-base sm:text-lg shadow-inner">
+                f(n) = f<sub>0</sub> &times; 2<sup>n / 12</sup>
+            </div>
+            <p class="text-xs text-slate-500 mt-3 text-center">
+                Where <strong>f<sub>0</sub></strong> is your starting frequency (e.g., 440 Hz for A4) and <strong>n</strong> is the number of semitones you move up or down.
+            </p>
+        </section>
+
+        <!-- Section 3: Interactive Two-Octave Piano Keyboard -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">3. Interactive Two-Octave Keyboard (A3 to A5)</h2>
+                    <p class="text-sm text-slate-600 mt-1">Click or tap any key to hear its pitch and see the exact frequency in Hertz.</p>
+                </div>
+                <span id="now-playing" class="inline-block bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-3 py-1.5 text-sm font-semibold">
+                    Tap a key to play
+                </span>
+            </div>
+
+            <!-- Piano Container (Generated by JavaScript) -->
+            <div class="piano-wrapper">
+                <div id="piano-board" class="piano" aria-label="Interactive two octave piano keyboard from A3 to A5"></div>
+            </div>
+
+            <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-600">
+                <strong>Notice the widening gap:</strong> Compare <strong>A3 &rarr; A#3</strong> (220.0 to 233.1 Hz = <strong>+13.1 Hz</strong>) with <strong>A4 &rarr; A#4</strong> (440.0 to 466.2 Hz = <strong>+26.2 Hz</strong>) and <strong>G#5 &rarr; A5</strong> (830.6 to 880.0 Hz = <strong>+49.4 Hz</strong>). Every single one of those jumps sounds like the exact same musical step!
+            </div>
+        </section>
+
+        <!-- Section 4: Frequency Comparison Table -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">4. One Octave Breakdown (A4 to A5)</h2>
+            <p class="text-slate-600 mb-5">
+                Here is every note from <strong>A4 (440 Hz)</strong> to <strong>A5 (880 Hz)</strong>, showing how the raw Hertz jump grows while the ratio remains locked at <strong>&times; 1.0595</strong>:
+            </p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                            <th class="py-3 px-4 font-bold">Note</th>
+                            <th class="py-3 px-4 font-bold">Frequency (Hz)</th>
+                            <th class="py-3 px-4 font-bold">Jump from Previous (Hz)</th>
+                            <th class="py-3 px-4 font-bold">Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody id="freq-table-body" class="divide-y divide-slate-100">
+                        <!-- Rows populated dynamically by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Call to Action: Link to the Quiz -->
+        <section class="bg-indigo-600 text-white rounded-2xl shadow-lg p-8 text-center">
+            <h2 class="text-2xl font-bold mb-2">Ready to Test Your Understanding?</h2>
+            <p class="text-indigo-100 mb-6 max-w-xl mx-auto">
+                Now that you’ve explored the science behind equal temperament and played the two-octave keyboard, try our 10-question interactive quiz and share your score with friends!
+            </p>
+            <a href="equal_temperament_quiz.html" class="inline-block bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-8 py-3.5 rounded-xl shadow-md transition-all">
+                Take the 10-Question Quiz &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-xs text-slate-400 pb-10 px-4">
+        Hosted companion guide for the Frequency Ratios &amp; Equal Temperament Quiz
+    </footer>
+
+    <script>
+        (function() {
+            // Note names starting from A3 (220 Hz) up to A5 (880 Hz) = 25 keys (2 full octaves)
+            var noteNames = [
+                "A", "A#", "B", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#"
+            ];
+
+            var allKeys = [];
+            for (var n = 0; n <= 24; n++) {
+                var freq = 220 * Math.pow(2, n / 12);
+                var nameIndex = n % 12;
+                var baseName = noteNames[nameIndex];
+                // Octave number increases at every C
+                var octave = 3 + Math.floor((n + 9) / 12);
+                var isBlack = baseName.indexOf('#') !== -1;
+                allKeys.push({
+                    label: baseName + octave,
+                    freq: freq,
+                    isBlack: isBlack
+                });
+            }
+
+            // Build Interactive Piano Keyboard
+            var pianoBoard = document.getElementById('piano-board');
+            var nowPlaying = document.getElementById('now-playing');
+            var whiteKeysCount = allKeys.filter(function(k) { return !k.isBlack; }).length;
+            var whiteIndex = 0;
+
+            // Simple Web Audio API synthesizer to play tones when clicked
+            var audioCtx = null;
+            function playTone(freq, label, el) {
+                try {
+                    if (!audioCtx) {
+                        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.3, audioCtx.currentTime + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.85);
+                } catch (e) {
+                    // Fail silently if browser blocks audio
+                }
+                nowPlaying.textContent = "Playing: " + label + " (" + freq.toFixed(1) + " Hz)";
+                el.classList.add('active');
+                setTimeout(function() { el.classList.remove('active'); }, 220);
+            }
+
+            allKeys.forEach(function(key) {
+                var btn = document.createElement('div');
+                if (!key.isBlack) {
+                    btn.className = 'white-key';
+                    btn.innerHTML = '<span class="note-label">' + key.label + '</span>' +
+                                    '<span class="freq-label">' + Math.round(key.freq) + ' Hz</span>';
+                    btn.onclick = function() { playTone(key.freq, key.label, btn); };
+                    pianoBoard.appendChild(btn);
+                    whiteIndex++;
+                } else {
+                    btn.className = 'black-key';
+                    // Position black key centered between the previous and next white key
+                    var leftPercent = ((whiteIndex / whiteKeysCount) * 100);
+                    btn.style.left = 'calc(12px + ' + (leftPercent * 0.97) + '%)';
+                    btn.innerHTML = '<span class="note-label">' + key.label + '</span>' +
+                                    '<span class="freq-label">' + Math.round(key.freq) + '</span>';
+                    btn.onclick = function(e) {
+                        e.stopPropagation();
+                        playTone(key.freq, key.label, btn);
+                    };
+                    pianoBoard.appendChild(btn);
+                }
+            });
+
+            // Populate Frequency Table for A4 to A5 (indices 12 to 24)
+            var tableBody = document.getElementById('freq-table-body');
+            for (var i = 12; i <= 24; i++) {
+                var curr = allKeys[i];
+                var prev = allKeys[i - 1];
+                var tr = document.createElement('tr');
+                tr.className = 'hover:bg-indigo-50/40';
+                var jumpText = i === 12 ? '—' : '+' + (curr.freq - prev.freq).toFixed(1) + ' Hz';
+                var ratioText = i === 12 ? '—' : '&times; 1.0595';
+                tr.innerHTML =
+                    '<td class="py-2.5 px-4 font-bold text-slate-900">' + curr.label + '</td>' +
+                    '<td class="py-2.5 px-4 font-mono text-slate-700">' + curr.freq.toFixed(1) + ' Hz</td>' +
+                    '<td class="py-2.5 px-4 font-mono ' + (i === 24 ? 'font-bold text-indigo-700' : 'text-slate-600') + '">' + jumpText + '</td>' +
+                    '<td class="py-2.5 px-4 font-mono text-slate-500">' + ratioText + '</td>';
+                tableBody.appendChild(tr);
+            }
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"01847c449e444a878bc941252ab391c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71854fe29a37a82',t:'MTc5ODU0MjM1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71854fe29a37a82',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
